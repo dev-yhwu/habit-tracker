@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Streaks — a small habit tracker</title>
+<meta name="description" content="A tiny habit tracker that lives in your browser. Add a habit, tap the days you did it, watch the streak grow. No account, no upload.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Streaks</h1>
+    <p>A small habit tracker. Your data stays in this browser — no account, nothing uploaded. Tap a day to mark it done or undo it.</p>
+    <p id="summary" class="summary" aria-live="polite"></p>
+  </header>
+
+  <form id="add-form">
+    <label for="habit-name">New habit</label>
+    <input id="habit-name" type="text" maxlength="60" placeholder="e.g. Read 20 pages" autocomplete="off" required>
+    <fieldset class="colors">
+      <legend>Colour</legend>
+      <label><input type="radio" name="color" value="cyan" checked> <span class="swatch color-cyan"></span> Cyan</label>
+      <label><input type="radio" name="color" value="violet"> <span class="swatch color-violet"></span> Violet</label>
+      <label><input type="radio" name="color" value="green"> <span class="swatch color-green"></span> Green</label>
+      <label><input type="radio" name="color" value="amber"> <span class="swatch color-amber"></span> Amber</label>
+      <label><input type="radio" name="color" value="rose"> <span class="swatch color-rose"></span> Rose</label>
+    </fieldset>
+    <button type="submit">Add habit</button>
+  </form>
+
+  <p id="empty">No habits yet — add one above to start a streak.</p>
+  <section id="habits" aria-live="polite"></section>
+
+  <footer>
+    <button type="button" id="export">Export backup (.json)</button>
+    <label class="import-label" for="import-file">Import backup</label>
+    <input type="file" id="import-file" accept="application/json,.json" hidden>
+    <p>Backups are plain JSON with your habit names and done-dates — the same shape Tunvio's backup uses for its history, so the format stays simple and readable.</p>
+  </footer>
+</main>
+<script src="habits.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
